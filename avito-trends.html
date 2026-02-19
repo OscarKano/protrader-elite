@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avito Trends Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <h2>Avito Trends Tracker</h2>
+            </div>
+            <div class="user-menu">
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-home"></i>
+                    На главную
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="avito-layout container">
+        <section class="avito-card">
+            <h1>Выкладка товара</h1>
+            <p>Добавляйте позиции и отслеживайте спрос: просмотры, избранное, обращения и продажи.</p>
+            <form id="listingForm" class="avito-form">
+                <div class="form-group">
+                    <label for="title">Название товара</label>
+                    <input id="title" required placeholder="Например: iPhone 13 128GB">
+                </div>
+                <div class="form-group">
+                    <label for="category">Категория</label>
+                    <input id="category" required placeholder="Смартфоны">
+                </div>
+                <div class="form-group">
+                    <label for="price">Цена, ₽</label>
+                    <input id="price" type="number" min="1" required placeholder="45000">
+                </div>
+                <div class="form-group">
+                    <label for="views">Просмотры</label>
+                    <input id="views" type="number" min="0" required placeholder="250">
+                </div>
+                <div class="form-group">
+                    <label for="favorites">Добавления в избранное</label>
+                    <input id="favorites" type="number" min="0" required placeholder="40">
+                </div>
+                <div class="form-group">
+                    <label for="contacts">Обращения (звонки/чаты)</label>
+                    <input id="contacts" type="number" min="0" required placeholder="17">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input id="sold" type="checkbox">
+                        Продано
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-plus"></i>
+                    Добавить позицию
+                </button>
+            </form>
+        </section>
+
+        <section class="avito-card">
+            <div class="section-header">
+                <h2>Что продают чаще всего</h2>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-trash"></i>
+                    Очистить
+                </button>
+            </div>
+            <div id="categoryStats" class="trend-list"></div>
+        </section>
+
+        <section class="avito-card">
+            <h2>Топ объявлений по просмотрам</h2>
+            <div id="topListings" class="trend-list"></div>
+        </section>
+    </main>
+
+    <script src="assets/js/avito-trends.js"></script>
+</body>
+</html>
